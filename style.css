@@ -1075,6 +1075,7 @@ button {
     background: #bd8192;
     color: white;
 }
+
 /* HERO TEXT BACKGROUND */
 .hero-intro {
     background: rgba(255, 250, 247, 0.12);
@@ -1083,7 +1084,8 @@ button {
     max-width: 720px;
     box-shadow: 0 5px 25px rgba(48, 39, 42, 0.08);
     backdrop-filter: none;
--webkit-backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
 
 .hero .eyebrow {
     color: #30272a;
@@ -1100,6 +1102,7 @@ button {
 .hero-intro p {
     color: #30272a;
 }
+
 
 /* ==========================================
    BIGGER FONTS - SERVICES SECTION

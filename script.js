@@ -99,9 +99,27 @@ document.getElementById("reviews-container").innerHTML =
     `).join("");
 
 // MEMBER DROPDOWN
+
 function toggleMember() {
-    document.getElementById("member-dropdown").classList.toggle("show");
+    const dropdown = document.getElementById("member-dropdown");
+
+    if (!dropdown) return;
+
+    dropdown.classList.toggle("show");
 }
+
+document.addEventListener("click", function(e) {
+
+    if (!e.target.closest(".member-menu")) {
+
+        const dropdown = document.getElementById("member-dropdown");
+
+        if (dropdown) {
+            dropdown.classList.remove("show");
+        }
+    }
+});
+
 
 function toggleMenu() {
     document.getElementById("navbar").classList.toggle("active");
@@ -111,12 +129,6 @@ document.querySelectorAll(".navbar a").forEach(link => {
     link.addEventListener("click", () => {
         document.getElementById("navbar").classList.remove("active");
     });
-});
-
-document.addEventListener("click", e => {
-    if (!e.target.closest(".member-menu")) {
-        document.getElementById("member-dropdown").classList.remove("show");
-    }
 });
 
 // MODALS
@@ -152,41 +164,55 @@ if (!accounts.some(a => a.email === "client@binibini.com")) {
     localStorage.setItem("biniAccounts", JSON.stringify(accounts));
 }
 
+
 let currentUser = JSON.parse(sessionStorage.getItem("biniUser") || "null");
 
+// UPDATE MEMBER DROPDOWN
 function updateMember() {
 
     const loggedIn = !!currentUser;
 
-    document.getElementById("login-option").textContent =
-        loggedIn ? "My Account: " + currentUser.name : "Log In";
+    const loginOption = document.getElementById("login-option");
+    const logoutOption = document.getElementById("logout-option");
+    const historyOption = document.getElementById("history-option");
+    const appointmentOption = document.getElementById("appointment-option");
 
-    document.getElementById("login-option").onclick =
-        loggedIn
+    if (loginOption) {
+        loginOption.textContent =
+            loggedIn ? "My Account: " + currentUser.name : "Log In";
+
+        loginOption.onclick = loggedIn
             ? () => alert("Logged in as " + currentUser.email)
             : openLogin;
+    }
 
-    document.getElementById("logout-option").style.display =
-        loggedIn ? "block" : "none";
-
-    const historyOption =
-        document.getElementById("history-option");
+    if (logoutOption) {
+        logoutOption.style.display = loggedIn ? "block" : "none";
+    }
 
     if (historyOption) {
-        historyOption.style.display =
-            loggedIn ? "block" : "none";
+        historyOption.style.display = loggedIn ? "block" : "none";
+    }
+
+    if (appointmentOption) {
+        appointmentOption.style.display = loggedIn ? "block" : "none";
     }
 }
 
-const appointmentOption =
-    document.getElementById("appointment-option");
+// RUN MEMBER UPDATE
+updateMember();
 
-if (appointmentOption) {
-    appointmentOption.style.display =
-        loggedIn ? "block" : "none";
+function openMemberHistory() {
+
+    if (!currentUser) {
+        alert("Please log in first.");
+        openLogin();
+        return;
+    }
+
+    window.location.href = "history.html";
 }
 
-updateMember();
 
 function openMemberHistory() {
 

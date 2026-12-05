@@ -178,6 +178,14 @@ function updateMember() {
     }
 }
 
+const appointmentOption =
+    document.getElementById("appointment-option");
+
+if (appointmentOption) {
+    appointmentOption.style.display =
+        loggedIn ? "block" : "none";
+}
+
 updateMember();
 
 function openMemberHistory() {
@@ -457,18 +465,33 @@ const purchaseTotal = purchaseItems.reduce(
     0
 );
 
+
 purchases.push({
     orderNumber: orderNumber,
     customerName: currentUser.name,
     email: currentUser.email,
+
+    // CUSTOMER INFORMATION
+    customerContact: currentUser.contact || "",
+
+    deliveryAddress: deliveryType.value === "delivery"
+        ? (currentUser.address || "")
+        : "",
+
+    // PURCHASED PRODUCTS
     items: purchaseItems,
     total: purchaseTotal,
+
+    // ORDER DETAILS
     orderType: deliveryType.value,
     paymentMethod: method,
     paymentReference: ref || "Cash on pickup",
+
+    // ORDER DATE AND STATUS
     date: new Date().toISOString(),
-    status: "Completed"
+    status: "Pending"
 });
+
 
 localStorage.setItem(
     "biniPurchases",

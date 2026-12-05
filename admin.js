@@ -1603,3 +1603,538 @@ document.addEventListener(
 
     }
 );
+
+/* ==========================================
+   PRODUCT PURCHASES / ORDER MANAGEMENT
+   Uses the "biniPurchases" localStorage key
+========================================== */
+
+
+/* ------------------------------------------
+   GET PRODUCT PURCHASES
+------------------------------------------ */
+
+function getProductPurchases() {
+
+    try {
+
+        const purchases = JSON.parse(
+            localStorage.getItem("biniPurchases") || "[]"
+        );
+
+        return Array.isArray(purchases) ? purchases : [];
+
+    } catch (error) {
+
+        console.error("Unable to read product purchases:", error);
+
+        return [];
+
+    }
+
+}
+
+
+/* ------------------------------------------
+   SAVE PRODUCT PURCHASES
+------------------------------------------ */
+
+function saveProductPurchases(purchases) {
+
+    localStorage.setItem(
+        "biniPurchases",
+        JSON.stringify(purchases)
+    );
+
+}
+
+
+/* ------------------------------------------
+   FORMAT CURRENCY
+------------------------------------------ */
+
+function formatPurchaseCurrency(amount) {
+
+    return "₱" + Number(amount || 0).toLocaleString("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+/* ------------------------------------------
+   FORMAT ORDER DATE
+------------------------------------------ */
+
+function formatPurchaseDate(value) {
+
+    if (!value) return "—";
+
+    const date = new Date(value);
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHTML(value);
+    }
+
+    return date.toLocaleString("en-PH", {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+        hour: "numeric",
+        minute: "2-digit"
+    });
+
+}
+
+
+/* ------------------------------------------
+   GET STATUS CLASS
+------------------------------------------ */
+
+function getPurchaseStatusClass(status) {
+
+    const normalized =
+        String(status || "Pending").toLowerCase();
+
+    return [
+        "pending",
+        "processing",
+        "completed",
+        "cancelled"
+    ].includes(normalized)
+        ? normalized
+        : "pending";
+
+}
+
+
+/* ==========================================
+   DISPLAY CUSTOMER PURCHASES
+========================================== */
+
+function renderPurchases() {
+
+    const table = document.getElementById(
+        "purchase-table-body"
+    );
+
+    if (!table) return;
+
+
+    const allPurchases = getProductPurchases();
+
+    const searchInput = document.getElementById(
+        "search-purchases"
+    );
+
+    const filterInput = document.getElementById(
+        "purchase-status-filter"
+    );
+
+
+    const search = searchInput
+        ? searchInput.value.trim().toLowerCase()
+        : "";
+
+    const filter = filterInput
+        ? filterInput.value
+        : "all";
+
+
+    /* SEARCH AND FILTER ORDERS */
+
+    const filteredPurchases = allPurchases.filter(order => {
+
+        const items = Array.isArray(order.items)
+            ? order.items
+            : [];
+
+        const itemsText = items.map(item =>
+            `${item.productName || ""} ${item.productId || ""}`
+        ).join(" ");
+
+
+        const searchable = [
+
+            order.orderNumber,
+            order.customerName,
+            order.email,
+            order.customerContact,
+            order.deliveryAddress,
+            itemsText
+
+        ].join(" ").toLowerCase();
+
+
+        const status = order.status || "Pending";
+
+        return searchable.includes(search) &&
+            (filter === "all" || status === filter);
+
+    }).sort((a, b) => {
+
+        return new Date(b.date || 0) - new Date(a.date || 0);
+
+    });
+
+
+    /* CLEAR OLD TABLE CONTENT */
+
+    table.innerHTML = "";
+
+
+    /* DISPLAY EACH ORDER */
+
+    filteredPurchases.forEach(order => {
+
+        const row = document.createElement("tr");
+
+        const items = Array.isArray(order.items)
+            ? order.items
+            : [];
+
+
+        const itemsHTML = items.length
+
+            ? items.map(item => `
+
+                <div>
+                    ${escapeHTML(
+                        item.productName || item.productId || "Product"
+                    )}
+
+                    <span class="purchase-muted">
+                        × ${Number(item.quantity || 0)}
+                        — ${formatPurchaseCurrency(item.subtotal)}
+                    </span>
+                </div>
+
+            `).join("")
+
+            : "No item details";
+
+
+        const status = order.status || "Pending";
+
+        const statusClass =
+            getPurchaseStatusClass(status);
+
+
+        const delivery = order.orderType === "pickup"
+            ? "Salon pickup"
+            : "Delivery";
+
+
+        const payment = String(
+            order.paymentMethod || "—"
+        ).toUpperCase();
+
+
+        const paymentReference = order.paymentReference
+
+            ? `<div class="purchase-muted">
+                Ref: ${escapeHTML(order.paymentReference)}
+               </div>`
+
+            : "";
+
+
+        row.innerHTML = `
+
+            <td>
+                <strong>
+                    ${escapeHTML(order.orderNumber || "—")}
+                </strong>
+            </td>
+
+
+            <td class="purchase-customer-cell">
+
+                <strong>
+                    ${escapeHTML(order.customerName || "—")}
+                </strong>
+
+                <div class="purchase-muted">
+                    ${escapeHTML(order.email || "")}
+                </div>
+
+                <div class="purchase-muted">
+                    ${escapeHTML(order.customerContact || "")}
+                </div>
+
+                ${
+                    order.deliveryAddress
+                    ? `<div class="purchase-muted">
+                        ${escapeHTML(order.deliveryAddress)}
+                       </div>`
+                    : ""
+                }
+
+            </td>
+
+
+            <td class="purchase-items-cell">
+                ${itemsHTML}
+            </td>
+
+
+            <td>
+                ${formatPurchaseDate(order.date)}
+            </td>
+
+
+            <td>
+                ${delivery}
+            </td>
+
+
+            <td>
+
+                ${escapeHTML(payment)}
+
+                ${paymentReference}
+
+            </td>
+
+
+            <td>
+                <strong>
+                    ${formatPurchaseCurrency(order.total)}
+                </strong>
+            </td>
+
+
+            <td>
+
+                <span class="purchase-status ${statusClass}">
+                    ${escapeHTML(status)}
+                </span>
+
+            </td>
+
+
+            <td>
+
+                <select
+                    class="purchase-status-select"
+                    aria-label="Update order status"
+                    onchange="updatePurchaseStatus(
+                        '${encodeURIComponent(String(order.orderNumber || ""))}',
+                        this.value
+                    )">
+
+                    <option value="Pending"
+                        ${status === "Pending" ? "selected" : ""}>
+                        Pending
+                    </option>
+
+                    <option value="Processing"
+                        ${status === "Processing" ? "selected" : ""}>
+                        Processing
+                    </option>
+
+                    <option value="Completed"
+                        ${status === "Completed" ? "selected" : ""}>
+                        Completed
+                    </option>
+
+                    <option value="Cancelled"
+                        ${status === "Cancelled" ? "selected" : ""}>
+                        Cancelled
+                    </option>
+
+                </select>
+
+            </td>
+
+        `;
+
+
+        table.appendChild(row);
+
+    });
+
+
+    /* SHOW EMPTY MESSAGE */
+
+    const noPurchases = document.getElementById(
+        "no-purchases"
+    );
+
+    if (noPurchases) {
+
+        noPurchases.style.display =
+            filteredPurchases.length ? "none" : "block";
+
+    }
+
+
+    updatePurchaseStatistics(allPurchases);
+
+}
+
+
+/* ==========================================
+   UPDATE PURCHASE STATISTICS
+========================================== */
+
+function updatePurchaseStatistics(
+    purchases = getProductPurchases()
+) {
+
+    const total = purchases.length;
+
+
+    const pending = purchases.filter(
+        order => (order.status || "Pending") === "Pending"
+    ).length;
+
+
+    const processing = purchases.filter(
+        order => order.status === "Processing"
+    ).length;
+
+
+    const completed = purchases.filter(
+        order => order.status === "Completed"
+    ).length;
+
+
+    const sales = purchases
+
+        .filter(order => order.status !== "Cancelled")
+
+        .reduce((sum, order) => {
+
+            return sum + Number(order.total || 0);
+
+        }, 0);
+
+
+    const values = {
+
+        "purchase-total-orders": total,
+
+        "purchase-pending-orders": pending,
+
+        "purchase-processing-orders": processing,
+
+        "purchase-completed-orders": completed,
+
+        "purchase-total-sales": formatPurchaseCurrency(sales)
+
+    };
+
+
+    Object.entries(values).forEach(([id, value]) => {
+
+        const element = document.getElementById(id);
+
+        if (element) {
+            element.textContent = value;
+        }
+
+    });
+
+}
+
+
+/* ==========================================
+   UPDATE ORDER STATUS
+========================================== */
+
+function updatePurchaseStatus(
+    encodedOrderNumber,
+    newStatus
+) {
+
+    const orderNumber =
+        decodeURIComponent(encodedOrderNumber);
+
+
+    const allowedStatuses = [
+        "Pending",
+        "Processing",
+        "Completed",
+        "Cancelled"
+    ];
+
+
+    if (!allowedStatuses.includes(newStatus)) {
+        return;
+    }
+
+
+    const purchases = getProductPurchases();
+
+
+    const order = purchases.find(item =>
+
+        String(item.orderNumber) === String(orderNumber)
+
+    );
+
+
+    if (!order) {
+
+        alert(
+            "Order not found. Please refresh the dashboard."
+        );
+
+        renderPurchases();
+
+        return;
+
+    }
+
+
+    order.status = newStatus;
+
+    order.statusUpdatedAt = new Date().toISOString();
+
+
+    saveProductPurchases(purchases);
+
+
+    renderPurchases();
+
+}
+
+
+/* ==========================================
+   REAL-TIME PURCHASE UPDATES
+========================================== */
+
+window.addEventListener("storage", function(event) {
+
+    if (event.key === "biniPurchases") {
+
+        renderPurchases();
+
+    }
+
+
+    if (event.key === "biniStock") {
+
+        loadAdminInventory();
+
+    }
+
+});
+
+
+/* ==========================================
+   LOAD PURCHASES WHEN ADMIN OPENS
+========================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function() {
+
+        renderPurchases();
+
+        loadAdminInventory();
+
+    }
+);

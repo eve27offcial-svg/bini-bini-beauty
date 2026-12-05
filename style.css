@@ -1100,3 +1100,51 @@ button {
 .hero-intro p {
     color: #30272a;
 }
+
+/* ==========================================
+   BIGGER FONTS - SERVICES SECTION
+========================================== */
+
+/* Service category headings */
+#services .service-card h3 {
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Service names and prices */
+#services .service-item {
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 12px 0;
+}
+
+/* Individual service names */
+#services .service-item span:first-child {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* Service prices */
+#services .service-item strong {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* Responsive font sizes for mobile */
+@media (max-width: 600px) {
+
+    #services .service-card h3 {
+        font-size: 21px;
+    }
+
+    #services .service-item,
+    #services .service-item span:first-child {
+        font-size: 14px;
+    }
+
+    #services .service-item strong {
+        font-size: 15px;
+    }
+
+}

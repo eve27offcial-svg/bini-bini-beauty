@@ -49,6 +49,10 @@
     📦 Inventory
 </a>
 
+<a href="#purchases"
+   onclick="document.getElementById('purchases').scrollIntoView({ behavior: 'smooth' });">
+    🛍️ Product Purchases
+</a>
     <a href="#website-content"
        onclick="document.getElementById('website-content').scrollIntoView({ behavior: 'smooth' });">
         ✏️ Website Content
@@ -547,6 +551,110 @@
 
 
     </div>
+
+</section>
+
+
+<!-- PRODUCT PURCHASES / ORDER MANAGEMENT -->
+
+<section id="purchases" class="purchase-section">
+
+    <div class="section-title">
+        <div>
+            <p class="eyebrow">SALES MANAGEMENT</p>
+            <h2>Product Purchases</h2>
+            <p>Review customer orders, payment details, and update order status.</p>
+        </div>
+    </div>
+
+    <!-- PURCHASE STATISTICS -->
+    <div class="purchase-stats">
+
+        <div class="purchase-stat-card">
+            <span>Total Orders</span>
+            <strong id="purchase-total-orders">0</strong>
+        </div>
+
+        <div class="purchase-stat-card">
+            <span>Pending Orders</span>
+            <strong id="purchase-pending-orders">0</strong>
+        </div>
+
+        <div class="purchase-stat-card">
+            <span>Processing</span>
+            <strong id="purchase-processing-orders">0</strong>
+        </div>
+
+        <div class="purchase-stat-card">
+            <span>Completed</span>
+            <strong id="purchase-completed-orders">0</strong>
+        </div>
+
+        <div class="purchase-stat-card">
+            <span>Sales (excluding cancelled)</span>
+            <strong id="purchase-total-sales">₱0.00</strong>
+        </div>
+
+    </div>
+
+    <!-- SEARCH AND FILTER -->
+    <div class="purchase-controls">
+
+        <input
+            type="search"
+            id="search-purchases"
+            placeholder="Search order number, customer, email, or product..."
+            oninput="renderPurchases()"
+        >
+
+        <select
+            id="purchase-status-filter"
+            onchange="renderPurchases()">
+
+            <option value="all">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Processing">Processing</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+
+        </select>
+
+    </div>
+
+    <!-- PURCHASE TABLE -->
+    <div class="table-container">
+
+        <table class="purchase-table">
+
+            <thead>
+                <tr>
+                    <th>Order No.</th>
+                    <th>Customer</th>
+                    <th>Products</th>
+                    <th>Date Ordered</th>
+                    <th>Delivery / Pickup</th>
+                    <th>Payment</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="purchase-table-body">
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div id="no-purchases" class="no-purchases">
+        No product purchases found yet.
+    </div>
+
+    <p class="purchase-note">
+        Orders are saved in this browser's local storage.
+        The admin dashboard and customer website must use the same browser storage.
+    </p>
 
 </section>
 

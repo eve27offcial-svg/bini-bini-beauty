@@ -39,7 +39,14 @@
         <button id="login-option" onclick="openLogin()">
             Log In
         </button>
-
+ 
+<button
+    id="appointment-option"
+    onclick="window.location.href='my-appointment.html'"
+    style="display:none;">
+    📅 My Appointment
+</button>
+       
         <button id="history-option" onclick="openMemberHistory()" style="display:none;">
             📋 My History
         </button>
@@ -314,10 +321,7 @@
 
     <h3 id="cart-total">Total: ₱0.00</h3>
 
-    <!-- MY APPOINTMENT -->
-    <a href="my-appointment.html" class="basket-appointment">
-        📅 My Appointment
-    </a>
+
 
     <button class="btn btn-primary full" onclick="checkout()">
         Checkout

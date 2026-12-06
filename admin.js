@@ -2420,3 +2420,314 @@ function removePromotionMaterial(id) {
     }
 
 }
+
+/* ==========================================
+   BINIBINI GALLERY MATERIALS MANAGER
+========================================== */
+
+let adminGalleryImages = [];
+
+
+/* LOAD SAVED GALLERY IMAGES */
+
+function loadGalleryMaterials() {
+
+    try {
+
+        adminGalleryImages = JSON.parse(
+            localStorage.getItem("biniGalleryImages") || "[]"
+        );
+
+    } catch (error) {
+
+        adminGalleryImages = [];
+
+    }
+
+    renderGalleryMaterials();
+
+}
+
+
+/* COMPRESS GALLERY IMAGE */
+
+function compressGalleryImage(file) {
+
+    return new Promise((resolve, reject) => {
+
+        if (!file.type.startsWith("image/")) {
+            reject(new Error("Please select an image file."));
+            return;
+        }
+
+        if (file.size > 8 * 1024 * 1024) {
+            reject(new Error("Image must be smaller than 8 MB."));
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onerror = () => {
+            reject(new Error("Unable to read this image."));
+        };
+
+        reader.onload = () => {
+
+            const image = new Image();
+
+            image.onerror = () => {
+                reject(new Error("Unable to process this image."));
+            };
+
+            image.onload = () => {
+
+                const maxWidth = 1100;
+                const maxHeight = 1100;
+
+                const scale = Math.min(
+                    1,
+                    maxWidth / image.naturalWidth,
+                    maxHeight / image.naturalHeight
+                );
+
+                const width = Math.round(
+                    image.naturalWidth * scale
+                );
+
+                const height = Math.round(
+                    image.naturalHeight * scale
+                );
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+
+                context.fillStyle = "#ffffff";
+                context.fillRect(0, 0, width, height);
+
+                context.drawImage(
+                    image,
+                    0,
+                    0,
+                    width,
+                    height
+                );
+
+                resolve(
+                    canvas.toDataURL("image/jpeg", 0.70)
+                );
+
+            };
+
+            image.src = reader.result;
+
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+
+}
+
+
+/* ADD GALLERY IMAGES */
+
+async function addGalleryMaterials() {
+
+    const picker =
+        document.getElementById("content-gallery-images");
+
+    const files = Array.from(picker.files || []);
+
+    const message =
+        document.getElementById("gallery-upload-message");
+
+    if (!files.length) {
+
+        alert("Please choose at least one gallery image.");
+
+        return;
+    }
+
+    let added = 0;
+    const errors = [];
+
+    for (const file of files) {
+
+        try {
+
+            const imageData =
+                await compressGalleryImage(file);
+
+            adminGalleryImages.push({
+
+                id: "gallery-" + Date.now() + "-" +
+                    adminGalleryImages.length,
+
+                name: file.name,
+
+                image: imageData
+
+            });
+
+            added++;
+
+        } catch (error) {
+
+            errors.push(file.name + ": " + error.message);
+
+        }
+
+    }
+
+    renderGalleryMaterials();
+
+    picker.value = "";
+
+    if (message) {
+
+        message.textContent =
+            added + " gallery image(s) added. Remember to save your gallery.";
+
+    }
+
+    if (errors.length) {
+
+        alert(errors.join("\n"));
+
+    }
+
+}
+
+
+/* DISPLAY GALLERY PREVIEWS */
+
+function renderGalleryMaterials() {
+
+    const container =
+        document.getElementById("gallery-material-list");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!adminGalleryImages.length) {
+
+        const empty = document.createElement("p");
+
+        empty.textContent =
+            "No additional gallery images uploaded yet.";
+
+        container.appendChild(empty);
+
+        return;
+    }
+
+    adminGalleryImages.forEach(material => {
+
+        const card = document.createElement("div");
+
+        card.className = "gallery-material-item";
+
+        const image = document.createElement("img");
+
+        image.src = material.image;
+
+        image.alt = material.name || "Gallery image";
+
+        const name = document.createElement("p");
+
+        name.textContent = material.name;
+
+        const removeButton =
+            document.createElement("button");
+
+        removeButton.type = "button";
+
+        removeButton.className = "remove-gallery-btn";
+
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+
+            removeGalleryMaterial(material.id);
+
+        });
+
+        card.appendChild(image);
+        card.appendChild(name);
+        card.appendChild(removeButton);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* REMOVE GALLERY IMAGE */
+
+function removeGalleryMaterial(id) {
+
+    adminGalleryImages =
+        adminGalleryImages.filter(
+            material => material.id !== id
+        );
+
+    renderGalleryMaterials();
+
+    const message =
+        document.getElementById("gallery-upload-message");
+
+    if (message) {
+
+        message.textContent =
+            "Image removed. Save your gallery to apply the changes.";
+
+    }
+
+}
+
+
+/* SAVE GALLERY IMAGES */
+
+function saveGalleryMaterials() {
+
+    const message =
+        document.getElementById("gallery-upload-message");
+
+    try {
+
+        localStorage.setItem(
+            "biniGalleryImages",
+            JSON.stringify(adminGalleryImages)
+        );
+
+        if (message) {
+
+            message.textContent =
+                "✓ Gallery images saved successfully!";
+
+        }
+
+    } catch (error) {
+
+        alert(
+            "Unable to save all images. Browser storage may be full. " +
+            "Try uploading fewer or smaller images."
+        );
+
+    }
+
+}
+
+
+/* LOAD WHEN ADMIN PAGE OPENS */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadGalleryMaterials
+);

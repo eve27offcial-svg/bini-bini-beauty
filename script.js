@@ -679,3 +679,64 @@ document.addEventListener(
     "DOMContentLoaded",
     loadSavedPromotionMaterials
 );
+
+/* ==========================================
+   DISPLAY ADMIN-UPLOADED GALLERY IMAGES
+========================================== */
+
+function loadAdminGalleryImages() {
+
+    const gallery =
+        document.getElementById("gallery-grid");
+
+    if (!gallery) return;
+
+    let savedImages = [];
+
+    try {
+
+        savedImages = JSON.parse(
+            localStorage.getItem("biniGalleryImages") || "[]"
+        );
+
+    } catch (error) {
+
+        console.error("Unable to load gallery images.", error);
+
+        return;
+    }
+
+    // REMOVE PREVIOUSLY ADDED IMAGES
+    gallery
+        .querySelectorAll(".admin-added-gallery-image")
+        .forEach(image => image.remove());
+
+    // DISPLAY NEW UPLOADED IMAGES
+    savedImages.forEach((material, index) => {
+
+        if (!material.image) return;
+
+        const image = document.createElement("img");
+
+        image.src = material.image;
+
+        image.alt =
+            material.name || "BINIBINI Gallery " + (index + 1);
+
+        image.loading = "lazy";
+
+        image.className = "admin-added-gallery-image";
+
+        gallery.appendChild(image);
+
+    });
+
+}
+
+
+/* LOAD WHEN WEBSITE OPENS */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadAdminGalleryImages
+);

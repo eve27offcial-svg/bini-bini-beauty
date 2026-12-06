@@ -851,6 +851,63 @@
 
 </div>
 
+<!-- ==========================================
+     GALLERY MATERIALS MANAGER
+========================================== -->
+
+<div class="content-card gallery-manager-card">
+
+    <h3>📸 Gallery Materials</h3>
+
+    <p class="gallery-helper">
+        Add new photos to the BINIBINI Beauty Lounge website gallery.
+        You can upload multiple images at once.
+    </p>
+
+    <label for="content-gallery-images">
+        Choose Gallery Images
+    </label>
+
+    <input
+        type="file"
+        id="content-gallery-images"
+        accept="image/*"
+        multiple
+    >
+
+    <button
+        type="button"
+        class="add-gallery-btn"
+        onclick="addGalleryMaterials()">
+
+        + Add Gallery Images
+
+    </button>
+
+    <p id="gallery-upload-message"
+       class="gallery-upload-message">
+    </p>
+
+    <div
+        id="gallery-material-list"
+        class="gallery-material-list">
+    </div>
+
+    <div class="gallery-save-area">
+
+        <button
+            type="button"
+            class="save-gallery-btn"
+            onclick="saveGalleryMaterials()">
+
+            💾 Save Gallery to Website
+
+        </button>
+
+    </div>
+
+</div>
+
     <!-- SAVE -->
 
     <div class="content-save-area">

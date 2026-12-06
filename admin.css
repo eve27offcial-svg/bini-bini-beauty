@@ -1597,3 +1597,1219 @@ tr:hover td {
         width: 100%;
     }
 }
+
+/* ==========================================
+   BINIBINI ADMIN DASHBOARD
+   CLEAN AND ELEGANT DESIGN
+========================================== */
+
+/* MAIN PAGE */
+
+body {
+    background: #fffaf7;
+    color: #30272a;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    background: #30272a;
+    box-shadow: 4px 0 18px rgba(48, 39, 42, 0.08);
+    padding: 30px 18px;
+}
+
+.sidebar-brand {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    margin-bottom: 25px;
+}
+
+.sidebar-brand .logo-circle {
+    background: #bd8192;
+    color: #ffffff;
+}
+
+.sidebar-brand h2 {
+    color: #ffffff;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand span {
+    color: #d8c5ca;
+}
+
+.sidebar nav {
+    gap: 7px;
+}
+
+.sidebar nav a {
+    border-radius: 8px;
+    padding: 13px 15px;
+    color: #e9dfe2;
+    transition: 0.25s ease;
+    filter: grayscale(1);
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background: #bd8192;
+    color: #ffffff;
+    filter: none;
+}
+
+.logout-btn {
+    border-radius: 8px;
+    padding: 12px;
+    transition: 0.25s ease;
+}
+
+.logout-btn:hover {
+    background: #bd8192;
+    border-color: #bd8192;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.admin-main {
+    padding: 35px 40px;
+}
+
+.admin-header {
+    padding-bottom: 22px;
+    border-bottom: 1px solid #eadfe0;
+    margin-bottom: 30px;
+}
+
+.admin-header h1 {
+    color: #30272a;
+    font-size: 36px;
+}
+
+.admin-header .eyebrow {
+    color: #986273;
+}
+
+.admin-user {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    color: #30272a;
+    padding: 11px 18px;
+}
+
+/* ==========================================
+   WELCOME PANEL
+========================================== */
+
+.welcome-box {
+    background: #f8edef;
+    border: 1px solid #ead9de;
+    border-left: 5px solid #bd8192;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 28px;
+}
+
+.welcome-box h2 {
+    font-family: 'Playfair Display', serif;
+    color: #30272a;
+    font-size: 26px;
+}
+
+.welcome-box p {
+    color: #777;
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+/* ==========================================
+   STATISTICS
+========================================== */
+
+.stats-grid {
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    border-radius: 12px;
+    padding: 23px;
+    box-shadow: 0 4px 16px rgba(48, 39, 42, 0.04);
+    transition: 0.25s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(48, 39, 42, 0.08);
+}
+
+.stat-icon {
+    background: #f8edef;
+    color: #986273;
+    filter: grayscale(1);
+}
+
+.stat-card p {
+    color: #777;
+    font-size: 12px;
+}
+
+.stat-card h2 {
+    color: #30272a;
+    font-size: 30px;
+}
+
+/* ==========================================
+   CONSISTENT SECTION CARDS
+========================================== */
+
+.calendar-section,
+.booking-section,
+.inventory-section,
+.purchase-section,
+.content-section {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    border-radius: 14px;
+    padding: 30px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(48, 39, 42, 0.04);
+}
+
+/* SECTION HEADINGS */
+
+.section-title h2,
+.calendar-header h2 {
+    font-family: 'Playfair Display', serif;
+    color: #30272a;
+}
+
+.section-title p:not(.eyebrow) {
+    color: #777;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ==========================================
+   CALENDAR
+========================================== */
+
+.calendar-header h2 {
+    font-size: 30px;
+}
+
+.calendar-controls h3 {
+    color: #986273;
+    font-family: 'Playfair Display', serif;
+}
+
+.calendar-controls button {
+    background: #f8edef;
+    border: 1px solid #ead9de;
+    color: #986273;
+}
+
+.calendar-controls button:hover {
+    background: #bd8192;
+    color: white;
+}
+
+.calendar-weekdays div {
+    color: #986273;
+}
+
+.calendar-day {
+    background: #fffaf7;
+    border: 1px solid #eadfe0;
+    border-radius: 9px;
+}
+
+.calendar-day:hover,
+.calendar-day.today {
+    border-color: #bd8192;
+}
+
+.calendar-day.selected {
+    background: #f8edef;
+    border-color: #986273;
+}
+
+.calendar-number {
+    color: #30272a;
+}
+
+/* Use one restrained color for status indicators */
+
+.calendar-booking.pending,
+.calendar-booking.confirmed,
+.calendar-booking.cancelled,
+.calendar-status.pending,
+.calendar-status.confirmed,
+.calendar-status.cancelled {
+    background: #f8edef;
+    color: #986273;
+    border-left: 3px solid #bd8192;
+}
+
+.pending-dot,
+.confirmed-dot,
+.cancelled-dot {
+    background: #bd8192;
+}
+
+.calendar-legend {
+    border-top: 1px solid #eadfe0;
+    color: #777;
+}
+
+.calendar-appointments {
+    background: #fffaf7;
+    border: 1px solid #eadfe0;
+    border-radius: 10px;
+}
+
+.calendar-appointment-item {
+    border: 1px solid #eadfe0;
+    border-radius: 9px;
+}
+
+/* ==========================================
+   BOOKINGS TABLE
+========================================== */
+
+.booking-section {
+    overflow: hidden;
+}
+
+.booking-controls input,
+.booking-controls select,
+.purchase-controls input,
+.purchase-controls select {
+    background: #fffaf7;
+    border: 1px solid #eadfe0;
+    border-radius: 7px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.booking-controls input:focus,
+.booking-controls select:focus,
+.purchase-controls input:focus,
+.purchase-controls select:focus {
+    outline: none;
+    border-color: #bd8192;
+}
+
+.table-container {
+    border: 1px solid #eadfe0;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th {
+    background: #f8edef;
+    color: #986273;
+    font-size: 11px;
+    padding: 15px;
+    letter-spacing: 0.3px;
+}
+
+td {
+    color: #30272a;
+    padding: 15px;
+    border-bottom: 1px solid #f0e6e8;
+}
+
+tr:hover td {
+    background: #fffaf7;
+}
+
+/* ==========================================
+   STATUS LABELS
+========================================== */
+
+.status,
+.purchase-status {
+    background: #f8edef;
+    color: #986273;
+    border: 1px solid #ead9de;
+    border-radius: 20px;
+    padding: 6px 11px;
+}
+
+/* ==========================================
+   ACTION BUTTONS
+========================================== */
+
+.action-buttons button {
+    border-radius: 6px;
+    padding: 7px 10px;
+    transition: 0.2s ease;
+}
+
+.confirm-btn,
+.cancel-btn,
+.edit-btn,
+.delete-btn {
+    background: #f8edef;
+    color: #986273;
+    border: 1px solid #ead9de;
+}
+
+.action-buttons button:hover {
+    background: #bd8192;
+    color: #ffffff;
+}
+
+/* ==========================================
+   INVENTORY
+========================================== */
+
+.inventory-section {
+    background: #ffffff;
+}
+
+.inventory-card {
+    border: 1px solid #eadfe0;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(48, 39, 42, 0.05);
+}
+
+.inventory-image {
+    background: #fffaf7;
+}
+
+.inventory-info h3 {
+    color: #30272a;
+}
+
+.inventory-price,
+.stock-row strong {
+    color: #986273;
+}
+
+.stock-row {
+    background: #f8edef;
+    border: 1px solid #ead9de;
+}
+
+.inventory-save-btn {
+    background: #bd8192;
+    border-radius: 7px;
+}
+
+.inventory-save-btn:hover {
+    background: #986273;
+}
+
+.inventory-message {
+    color: #986273;
+}
+
+/* ==========================================
+   PRODUCT PURCHASES
+========================================== */
+
+.purchase-section {
+    background: #ffffff;
+}
+
+.purchase-stat-card {
+    background: #fffaf7;
+    border: 1px solid #eadfe0;
+    border-radius: 10px;
+}
+
+.purchase-stat-card span {
+    color: #777;
+}
+
+.purchase-stat-card strong {
+    color: #986273;
+}
+
+.purchase-status.pending,
+.purchase-status.processing,
+.purchase-status.completed,
+.purchase-status.cancelled {
+    background: #f8edef;
+    color: #986273;
+    border: 1px solid #ead9de;
+}
+
+/* ==========================================
+   WEBSITE CONTENT EDITOR
+========================================== */
+
+.content-card {
+    background: #fffaf7;
+    border: 1px solid #eadfe0;
+    border-radius: 11px;
+}
+
+.content-card h3 {
+    color: #986273;
+}
+
+.content-card label {
+    color: #30272a;
+}
+
+.content-card input,
+.content-card textarea {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    border-radius: 7px;
+}
+
+.content-card input:focus,
+.content-card textarea:focus {
+    border-color: #bd8192;
+    box-shadow: 0 0 0 3px rgba(189, 129, 146, 0.10);
+}
+
+/* ==========================================
+   BUTTON CONSISTENCY
+========================================== */
+
+.save-content-btn,
+.inventory-save-btn,
+.save-btn,
+.admin-login-btn {
+    background: #bd8192;
+    color: #ffffff;
+    border-radius: 7px;
+    transition: 0.25s ease;
+}
+
+.save-content-btn:hover,
+.inventory-save-btn:hover,
+.save-btn:hover,
+.admin-login-btn:hover {
+    background: #986273;
+}
+
+.reset-content-btn {
+    background: #f8edef;
+    color: #986273;
+    border: 1px solid #ead9de;
+}
+
+/* ==========================================
+   EDIT BOOKING MODAL
+========================================== */
+
+.admin-modal-box {
+    border: 1px solid #eadfe0;
+    border-radius: 14px;
+    box-shadow: 0 15px 40px rgba(48, 39, 42, 0.15);
+}
+
+.admin-modal-box h2 {
+    color: #30272a;
+}
+
+.admin-modal-box input,
+.admin-modal-box select {
+    border: 1px solid #eadfe0;
+    border-radius: 7px;
+}
+
+.admin-modal-box input:focus,
+.admin-modal-box select:focus {
+    outline: none;
+    border-color: #bd8192;
+}
+
+/* ==========================================
+   RESPONSIVE SPACING
+========================================== */
+
+@media (max-width: 900px) {
+
+    .admin-main {
+        margin-left: 0;
+        padding: 25px 20px;
+    }
+
+    .sidebar {
+        box-shadow: 0 3px 15px rgba(48, 39, 42, 0.08);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .admin-main {
+        padding: 20px 12px;
+    }
+
+    .admin-header h1 {
+        font-size: 28px;
+    }
+
+    .welcome-box {
+        padding: 22px;
+    }
+
+    .calendar-section,
+    .booking-section,
+    .inventory-section,
+    .purchase-section,
+    .content-section {
+        padding: 20px 14px;
+        border-radius: 10px;
+    }
+
+}
+
+/* ==========================================
+   BINIBINI ADMIN - CATEGORY BACKGROUNDS
+========================================== */
+
+/* PAGE BACKGROUND */
+
+.admin-main {
+    background:
+        radial-gradient(
+            circle at 95% 5%,
+            rgba(189, 129, 146, 0.09),
+            transparent 320px
+        ),
+        #fffaf7;
+}
+
+/* DASHBOARD OVERVIEW */
+
+#dashboard {
+    padding: 5px 0 25px;
+}
+
+/* CATEGORY PANEL BASE STYLE */
+
+.calendar-section,
+.booking-section,
+.inventory-section,
+.purchase-section,
+.content-section {
+    position: relative;
+    overflow: hidden;
+    padding: 32px;
+    margin: 32px 0;
+    border-radius: 14px;
+    box-shadow: 0 6px 22px rgba(48, 39, 42, 0.05);
+}
+
+/* 1. APPOINTMENT CALENDAR
+   Soft dusty-rose background */
+
+.calendar-section {
+    background: #f8edef;
+    border: 1px solid #ead9de;
+    border-top: 4px solid #bd8192;
+}
+
+.calendar-section .calendar-header h2 {
+    color: #80515f;
+}
+
+.calendar-section .calendar-appointments {
+    background: #fffaf7;
+}
+
+/* 2. CUSTOMER BOOKINGS
+   Clean white background */
+
+.booking-section {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    border-top: 4px solid #986273;
+}
+
+.booking-section .section-title h2 {
+    color: #80515f;
+}
+
+/* 3. INVENTORY
+   Very light cream background */
+
+.inventory-section {
+    background: #fffaf7;
+    border: 1px solid #eadfe0;
+    border-top: 4px solid #d8bfc6;
+}
+
+.inventory-section .section-title h2 {
+    color: #80515f;
+}
+
+/* 4. PRODUCT PURCHASES
+   Soft blush background */
+
+.purchase-section {
+    background: #f8edef;
+    border: 1px solid #ead9de;
+    border-top: 4px solid #bd8192;
+}
+
+.purchase-section .section-title h2 {
+    color: #80515f;
+}
+
+/* Keep purchase summary cards white */
+
+.purchase-stat-card {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    border-radius: 10px;
+}
+
+.purchase-controls input,
+.purchase-controls select {
+    background: #ffffff;
+}
+
+/* 5. WEBSITE CONTENT MANAGEMENT
+   Clean white background */
+
+.content-section {
+    background: #ffffff;
+    border: 1px solid #eadfe0;
+    border-top: 4px solid #986273;
+}
+
+.content-section .section-title h2 {
+    color: #80515f;
+}
+
+/* ==========================================
+   CATEGORY HEADINGS AND SPACING
+========================================== */
+
+.section-title {
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #eadfe0;
+}
+
+.section-title h2,
+.calendar-header h2 {
+    font-size: 28px;
+    line-height: 1.3;
+}
+
+.section-title .eyebrow {
+    color: #986273;
+    margin-bottom: 8px;
+}
+
+/* Make content cards more organized */
+
+.inventory-card,
+.content-card,
+.calendar-appointment-item {
+    border-radius: 11px;
+    box-shadow: 0 3px 12px rgba(48, 39, 42, 0.04);
+}
+
+/* Give tables more breathing room */
+
+.booking-section .table-container,
+.purchase-section .table-container {
+    background: #ffffff;
+    border-radius: 9px;
+    border: 1px solid #eadfe0;
+}
+
+/* Consistent buttons */
+
+.inventory-save-btn,
+.save-content-btn,
+.save-btn {
+    background: #bd8192;
+    color: #ffffff;
+}
+
+.inventory-save-btn:hover,
+.save-content-btn:hover,
+.save-btn:hover {
+    background: #986273;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT
+========================================== */
+
+@media (max-width: 768px) {
+
+    .calendar-section,
+    .booking-section,
+    .inventory-section,
+    .purchase-section,
+    .content-section {
+        padding: 20px 15px;
+        margin: 22px 0;
+    }
+
+    .section-title h2,
+    .calendar-header h2 {
+        font-size: 24px;
+    }
+
+}
+
+/* ==========================================
+   BINIBINI BOOKING STATUS COLORS
+========================================== */
+
+/* PENDING - YELLOW */
+.status-pending,
+.calendar-booking.pending,
+.calendar-status.pending {
+    background: #fff1bf !important;
+    color: #805b00 !important;
+    border: 1px solid #f0d477;
+}
+
+/* CONFIRMED - GREEN */
+.status-confirmed,
+.calendar-booking.confirmed,
+.calendar-status.confirmed {
+    background: #e1f2e5 !important;
+    color: #28643d !important;
+    border: 1px solid #a8d4b2;
+}
+
+/* CANCELLED - RED */
+.status-cancelled,
+.calendar-booking.cancelled,
+.calendar-status.cancelled {
+    background: #fbe3e3 !important;
+    color: #9b3434 !important;
+    border: 1px solid #e8aaaa;
+}
+
+/* ACTION BUTTONS */
+.confirm-btn {
+    background: #e1f2e5;
+    color: #28643d;
+    border: 1px solid #a8d4b2;
+}
+
+.cancel-btn {
+    background: #fbe3e3;
+    color: #9b3434;
+    border: 1px solid #e8aaaa;
+}
+
+
+/* ==========================================
+   DASHBOARD BOOKING STATISTICS
+========================================== */
+
+/* Pending card */
+.stat-card:has(#pending-bookings) {
+    border-top: 4px solid #e6bd43;
+}
+
+.stat-card:has(#pending-bookings) .stat-icon {
+    background: #fff1bf;
+    color: #805b00;
+}
+
+/* Confirmed card */
+.stat-card:has(#confirmed-bookings) {
+    border-top: 4px solid #67a77a;
+}
+
+.stat-card:has(#confirmed-bookings) .stat-icon {
+    background: #e1f2e5;
+    color: #28643d;
+}
+
+/* Cancelled card */
+.stat-card:has(#cancelled-bookings) {
+    border-top: 4px solid #d97878;
+}
+
+.stat-card:has(#cancelled-bookings) .stat-icon {
+    background: #fbe3e3;
+    color: #9b3434;
+}
+
+
+/* ==========================================
+   APPOINTMENT CALENDAR REDESIGN
+========================================== */
+
+.calendar-section {
+    background:
+        linear-gradient(135deg, #fffaf7, #f8edef);
+    border: 1px solid #ead9de;
+    border-radius: 18px;
+    padding: 32px;
+    box-shadow: 0 8px 28px rgba(48, 39, 42, 0.07);
+}
+
+/* CALENDAR HEADER */
+.calendar-header {
+    background: #ffffff;
+    border: 1px solid #eadfe2;
+    border-left: 5px solid #bd8192;
+    border-radius: 13px;
+    padding: 22px 25px;
+    margin-bottom: 25px;
+}
+
+.calendar-header h2 {
+    color: #80515f;
+    font-size: 30px;
+}
+
+/* MONTH AND YEAR */
+.calendar-controls h3 {
+    background: #f8edef;
+    color: #80515f;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 17px;
+}
+
+/* PREVIOUS AND NEXT BUTTONS */
+.calendar-controls button {
+    background: #bd8192;
+    color: white;
+    border: none;
+    box-shadow: 0 3px 10px rgba(48, 39, 42, 0.12);
+    transition: 0.25s ease;
+}
+
+.calendar-controls button:hover {
+    background: #986273;
+    transform: translateY(-2px);
+}
+
+/* WEEKDAY HEADINGS */
+.calendar-weekdays {
+    margin-bottom: 12px;
+    gap: 8px;
+}
+
+.calendar-weekdays div {
+    background: #986273;
+    color: white;
+    border-radius: 8px;
+    padding: 12px 5px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* CALENDAR GRID */
+.admin-calendar {
+    gap: 9px;
+}
+
+/* EACH DATE */
+.calendar-day {
+    min-height: 112px;
+    background: #ffffff;
+    border: 1px solid #eadfe2;
+    border-radius: 12px;
+    padding: 10px;
+    box-shadow: 0 3px 9px rgba(48, 39, 42, 0.04);
+    transition: 0.2s ease;
+}
+
+.calendar-day:hover {
+    background: #fffafc;
+    border-color: #bd8192;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(48, 39, 42, 0.08);
+}
+
+/* EMPTY DATE CELLS */
+.calendar-day.empty {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    transform: none;
+}
+
+/* DATE NUMBER */
+.calendar-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 29px;
+    height: 29px;
+    padding: 0 5px;
+    border-radius: 50%;
+    background: #f8edef;
+    color: #80515f;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* TODAY */
+.calendar-day.today {
+    border: 2px solid #bd8192;
+    background: #fffaf7;
+}
+
+.calendar-day.today .calendar-number {
+    background: #bd8192;
+    color: #ffffff;
+}
+
+/* SELECTED DATE */
+.calendar-day.selected {
+    background: #f8edef;
+    border: 2px solid #986273;
+    box-shadow: 0 4px 12px rgba(152, 98, 115, 0.12);
+}
+
+.calendar-day.selected .calendar-number {
+    background: #986273;
+    color: #ffffff;
+}
+
+/* APPOINTMENT LABELS */
+.calendar-booking {
+    display: block;
+    padding: 5px 6px;
+    margin-top: 6px;
+    border-radius: 6px;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* CALENDAR LEGEND */
+.calendar-legend {
+    background: #ffffff;
+    border: 1px solid #eadfe2;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-top: 22px;
+    gap: 25px;
+    color: #574b50;
+}
+
+.legend-dot {
+    width: 11px;
+    height: 11px;
+}
+
+.pending-dot {
+    background: #e6bd43;
+}
+
+.confirmed-dot {
+    background: #67a77a;
+}
+
+.cancelled-dot {
+    background: #d97878;
+}
+
+/* SELECTED DATE APPOINTMENTS */
+.calendar-appointments {
+    background: #ffffff;
+    border: 1px solid #eadfe2;
+    border-top: 4px solid #bd8192;
+    border-radius: 12px;
+    padding: 22px;
+    margin-top: 24px;
+}
+
+.calendar-appointments h3 {
+    color: #80515f;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 14px;
+}
+
+/* APPOINTMENT DETAILS */
+.calendar-appointment-item {
+    background: #fffaf7;
+    border: 1px solid #eadfe2;
+    border-left: 4px solid #bd8192;
+    border-radius: 9px;
+    padding: 16px;
+    margin-top: 12px;
+    box-shadow: 0 3px 10px rgba(48, 39, 42, 0.04);
+}
+
+.calendar-appointment-item strong {
+    color: #30272a;
+}
+
+.calendar-appointment-item small {
+    color: #777;
+}
+
+/* MOBILE CALENDAR */
+@media (max-width: 768px) {
+
+    .calendar-section {
+        padding: 18px 12px;
+    }
+
+    .calendar-header {
+        padding: 17px;
+    }
+
+    .calendar-header h2 {
+        font-size: 25px;
+    }
+
+    .calendar-controls h3 {
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+
+    .admin-calendar {
+        gap: 4px;
+    }
+
+    .calendar-day {
+        min-height: 75px;
+        padding: 5px;
+    }
+
+    .calendar-booking {
+        font-size: 8px;
+        padding: 3px;
+    }
+
+    .calendar-legend {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+}
+
+/* ==========================================
+   PROMOTION MATERIALS MANAGER
+========================================== */
+
+.promotion-manager-card {
+    background: #fffaf7;
+    border: 1px solid #ead9de;
+    border-top: 4px solid #bd8192;
+}
+
+.promotion-helper {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.promotion-manager-card input[type="file"] {
+    background: #ffffff;
+    border: 1px dashed #bd8192;
+    padding: 15px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.add-promotion-btn {
+    margin-top: 15px;
+    background: #bd8192;
+    color: #ffffff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.add-promotion-btn:hover {
+    background: #986273;
+}
+
+.promotion-upload-message {
+    color: #397047;
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.promotion-material-list {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.promotion-material-item {
+    background: #ffffff;
+    border: 1px solid #eadfe2;
+    border-radius: 10px;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.promotion-material-item img {
+    width: 100%;
+    height: 170px;
+    object-fit: contain;
+    background: #f8edef;
+    border-radius: 7px;
+}
+
+.promotion-material-name {
+    color: #30272a;
+    font-size: 11px;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+.remove-promotion-btn {
+    background: #fbe3e3;
+    color: #9b3434;
+    border: 1px solid #e8aaaa;
+    border-radius: 6px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.remove-promotion-btn:hover {
+    background: #edcccc;
+}
+
+.promotion-empty {
+    color: #888;
+    font-size: 12px;
+    padding: 18px;
+    background: #ffffff;
+    border: 1px dashed #ead9de;
+    border-radius: 8px;
+}
+
+@media (max-width: 600px) {
+
+    .promotion-material-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .promotion-material-item img {
+        height: 130px;
+    }
+
+    .add-promotion-btn {
+        width: 100%;
+    }
+}

@@ -11,149 +11,312 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        .appointment-status-container {
-            max-width: 750px;
-            margin: 60px auto;
-            padding: 0 20px;
-        }
+    
+/* =========================================
+   BINIBINI - MY APPOINTMENT PAGE
+========================================= */
 
-        .status-card {
-            background: #fff;
-            border-radius: 18px;
-            padding: 35px;
-            box-shadow: 0 8px 30px rgba(100, 60, 70, 0.10);
-            border: 1px solid #f0dfe4;
-        }
-
-        .status-header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        .status-header .eyebrow {
-            color: #bd8192;
-            font-size: 12px;
-            letter-spacing: 2px;
-            font-weight: 500;
-        }
-
-        .status-header h1 {
-            font-family: "Playfair Display", serif;
-            color: #30272a;
-            margin: 8px 0;
-        }
-
-        .status-header p {
-            color: #777;
-        }
-
-        .status-badge {
-            display: inline-block;
-            padding: 10px 24px;
-            border-radius: 30px;
-            font-weight: 600;
-            font-size: 14px;
-            margin: 10px 0 25px;
-        }
-
-        .status-pending {
-            background: #fff3cd;
-            color: #856404;
-        }
-
-        .status-confirmed {
-            background: #dff5e5;
-            color: #26733f;
-        }
-
-        .status-cancelled {
-            background: #f8dede;
-            color: #9b3d3d;
-        }
-
-        .appointment-details {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 18px;
-            margin-top: 20px;
-        }
-
-        .detail {
-            background: #fffaf7;
-            padding: 15px;
-            border-radius: 10px;
-        }
-
-        .detail label {
-            display: block;
-            font-size: 11px;
-            color: #999;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 5px;
-        }
-
-        .detail span {
-            color: #30272a;
-            font-weight: 500;
-        }
-
-        .message-box {
-            margin-top: 25px;
-            padding: 18px;
-            background: #f8edef;
-            border-radius: 12px;
-            text-align: center;
-            color: #5f4c51;
-        }
-
-        .no-booking {
-            text-align: center;
-            padding: 40px 20px;
-        }
-
-        .no-booking h2 {
-            font-family: "Playfair Display", serif;
-            color: #30272a;
-        }
-
-        .back-button {
-            display: inline-block;
-            margin-top: 20px;
-            padding: 12px 25px;
-            background: #bd8192;
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-        }
-
-        @media (max-width: 600px) {
-    .appointment-details {
-        grid-template-columns: 1fr;
-    }
-
-    .status-card {
-        padding: 25px 20px;
-    }
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background:
+        radial-gradient(circle at 5% 25%,
+        rgba(189,129,146,0.12) 0 130px,
+        transparent 131px),
+        radial-gradient(circle at 95% 70%,
+        rgba(197,163,108,0.12) 0 160px,
+        transparent 161px),
+        linear-gradient(135deg, #fffaf7, #f8edef, #f5e8eb);
+    color: #30272a;
 }
 
+/* =========================================
+   TOP NAVIGATION
+========================================= */
 
-/* APPOINTMENT ACTION BUTTONS */
+.booking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 17px 7%;
+    background: rgba(255,255,255,0.92);
+    border-bottom: 1px solid #f0dfe4;
+    box-shadow: 0 3px 15px rgba(80,45,57,0.06);
+}
+
+.booking-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: "Playfair Display", serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: #80515f;
+    text-decoration: none;
+}
+
+.booking-brand img {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.back-link {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 7px;
+    background: #bd8192;
+    color: white !important;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.back-link:hover {
+    background: #986273;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   APPOINTMENT MAIN BACKGROUND
+========================================= */
+
+.appointment-status-container {
+    max-width: 950px;
+    margin: 45px auto 75px;
+    padding: 20px 25px;
+}
+
+/* =========================================
+   MAIN APPOINTMENT CARD
+========================================= */
+
+.status-card {
+    position: relative;
+    overflow: hidden;
+    max-width: 850px;
+    margin: auto;
+    padding: 45px;
+    background: rgba(255,255,255,0.94);
+    border-radius: 24px;
+    border: 1px solid #f0dfe4;
+    box-shadow: 0 12px 35px rgba(80,45,57,0.09);
+}
+
+.status-card::before {
+    content: "✿";
+    position: absolute;
+    top: -50px;
+    right: 25px;
+    font-size: 160px;
+    color: rgba(189,129,146,0.08);
+    pointer-events: none;
+}
+
+/* =========================================
+   APPOINTMENT HEADING
+========================================= */
+
+.status-header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.status-header .eyebrow {
+    display: inline-block;
+    color: #986273;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+    padding: 8px 16px;
+    background: #f8edef;
+    border-radius: 30px;
+}
+
+.status-header h1 {
+    font-family: "Playfair Display", serif;
+    color: #553c45;
+    font-size: clamp(32px, 5vw, 45px);
+    margin: 13px 0;
+}
+
+.status-header p {
+    color: #827278;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 9px 22px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 12px;
+    margin: 12px 0 25px;
+}
+
+.status-pending {
+    background: #fff3d6;
+    color: #8a6500;
+}
+
+.status-confirmed {
+    background: #e7f3e8;
+    color: #356b3d;
+}
+
+.status-cancelled {
+    background: #f8e2e2;
+    color: #9b4141;
+}
+
+/* =========================================
+   APPOINTMENT DETAILS
+========================================= */
+
+.appointment-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+    margin-top: 25px;
+}
+
+.detail {
+    position: relative;
+    padding: 21px;
+    min-height: 85px;
+    background: linear-gradient(135deg, #fff8f9, #f8edef);
+    border: 1px solid #f1e1e6;
+    border-radius: 14px;
+    transition: 0.3s ease;
+}
+
+.detail:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(80,45,57,0.08);
+}
+
+.detail label {
+    display: block;
+    font-size: 10px;
+    color: #987c85;
+    text-transform: uppercase;
+    letter-spacing: 1.3px;
+    margin-bottom: 9px;
+    font-weight: 600;
+}
+
+.detail span {
+    display: block;
+    color: #493a40;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   APPOINTMENT MESSAGE
+========================================= */
+
+.message-box {
+    margin-top: 27px;
+    padding: 20px;
+    background: linear-gradient(135deg, #f8edef, #fff5f6);
+    border: 1px solid #eedce2;
+    border-radius: 14px;
+    text-align: center;
+    color: #70545e;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   NO APPOINTMENT
+========================================= */
+
+.no-booking {
+    max-width: 650px;
+    margin: auto;
+    padding: 60px 35px;
+    background: rgba(255,255,255,0.93);
+    border: 1px solid #f0dfe4;
+    border-radius: 24px;
+    box-shadow: 0 12px 35px rgba(80,45,57,0.08);
+    text-align: center;
+}
+
+.no-booking::before {
+    content: "✿";
+    display: block;
+    color: #bd8192;
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.no-booking h2 {
+    font-family: "Playfair Display", serif;
+    color: #80515f;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.no-booking p {
+    color: #827278;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   GENERAL BACK BUTTON
+========================================= */
+
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: #bd8192;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.back-button:hover {
+    background: #986273;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   APPOINTMENT ACTION BUTTONS
+========================================= */
 
 .appointment-actions {
     display: flex;
     justify-content: center;
+    align-items: center;
     gap: 15px;
-    margin-top: 30px;
+    margin-top: 32px;
     flex-wrap: wrap;
 }
 
 .appointment-actions a,
 .appointment-actions button {
+    display: inline-block;
     padding: 12px 25px;
-    border-radius: 25px;
+    border-radius: 8px;
     font-family: "Poppins", sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
     cursor: pointer;
     text-decoration: none;
@@ -168,6 +331,7 @@
 
 .rebook-button:hover {
     background: #986273;
+    transform: translateY(-2px);
 }
 
 .cancel-button {
@@ -178,6 +342,83 @@
 
 .cancel-button:hover {
     background: #f8dede;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+
+    .booking-header {
+        padding: 14px 5%;
+    }
+
+    .booking-brand {
+        font-size: 15px;
+    }
+
+    .booking-brand img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .appointment-status-container {
+        margin: 25px auto 45px;
+        padding: 12px 5%;
+    }
+
+    .status-card {
+        padding: 30px 20px;
+        border-radius: 18px;
+    }
+
+    .status-header h1 {
+        font-size: 33px;
+    }
+
+    .appointment-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .detail {
+        padding: 17px;
+    }
+
+    .appointment-actions {
+        flex-direction: column;
+    }
+
+    .appointment-actions a,
+    .appointment-actions button {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .no-booking {
+        padding: 40px 20px;
+    }
+
+}
+
+@media (max-width: 420px) {
+
+    .booking-header {
+        justify-content: center;
+    }
+
+    .booking-brand {
+        font-size: 14px;
+    }
+
+    .back-link {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
 }
 
 

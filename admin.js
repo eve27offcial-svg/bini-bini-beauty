@@ -932,6 +932,7 @@ const defaultWebsiteContent = {
 
 /* LOAD CONTENT */
 
+
 function loadWebsiteContent() {
 
     let savedContent =
@@ -942,7 +943,6 @@ function loadWebsiteContent() {
     if (!savedContent) {
         savedContent = defaultWebsiteContent;
     }
-
 
     const heroTitle =
         document.getElementById("content-hero-title");
@@ -968,13 +968,11 @@ function loadWebsiteContent() {
     const promoDescription =
         document.getElementById("content-promo-description");
 
-
     if (heroTitle)
         heroTitle.value = savedContent.heroTitle || "";
 
     if (heroDescription)
-        heroDescription.value =
-            savedContent.heroDescription || "";
+        heroDescription.value = savedContent.heroDescription || "";
 
     if (about)
         about.value = savedContent.about || "";
@@ -989,16 +987,23 @@ function loadWebsiteContent() {
         address.value = savedContent.address || "";
 
     if (promoTitle)
-        promoTitle.value =
-            savedContent.promoTitle || "";
+        promoTitle.value = savedContent.promoTitle || "";
 
     if (promoDescription)
-        promoDescription.value =
-            savedContent.promoDescription || "";
+        promoDescription.value = savedContent.promoDescription || "";
+
+    // LOAD SAVED PROMOTION IMAGES
+    adminPromotionImages = Array.isArray(savedContent.promotionImages)
+        ? savedContent.promotionImages
+        : [];
+
+    renderPromotionMaterials();
 }
 
 
+
 /* SAVE CONTENT */
+
 
 function saveWebsiteContent() {
 
@@ -1042,36 +1047,45 @@ function saveWebsiteContent() {
         promoDescription:
             document.getElementById(
                 "content-promo-description"
-            ).value
+            ).value,
+
+        // SAVE PROMOTION IMAGES
+        promotionImages: adminPromotionImages
 
     };
 
+    try {
 
-    localStorage.setItem(
-        "binibiniWebsiteContent",
-        JSON.stringify(websiteContent)
-    );
+        localStorage.setItem(
+            "binibiniWebsiteContent",
+            JSON.stringify(websiteContent)
+        );
 
+    } catch (error) {
+
+        alert(
+            "Unable to save. Your browser storage may be full. " +
+            "Please remove some promotion images or use smaller files."
+        );
+
+        return;
+    }
 
     const message =
-        document.getElementById(
-            "content-save-message"
-        );
+        document.getElementById("content-save-message");
 
     if (message) {
 
         message.textContent =
-            "✓ Website content saved successfully.";
+            "✓ Website content and promotion materials saved successfully.";
 
         setTimeout(() => {
-
             message.textContent = "";
-
-        }, 3000);
+        }, 4000);
 
     }
-
 }
+
 
 
 /* LOAD CONTENT WHEN ADMIN PAGE OPENS */
@@ -2138,3 +2152,271 @@ document.addEventListener(
 
     }
 );
+
+/* ==========================================
+   BINIBINI PROMOTION MATERIALS MANAGER
+========================================== */
+
+let adminPromotionImages = [];
+
+
+/* COMPRESS PROMOTION IMAGE */
+
+function compressPromotionImage(file) {
+
+    return new Promise((resolve, reject) => {
+
+        if (!file.type.startsWith("image/")) {
+            reject(new Error("Please select an image file."));
+            return;
+        }
+
+        if (file.size > 8 * 1024 * 1024) {
+            reject(new Error("Image must be smaller than 8 MB."));
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onerror = () => {
+            reject(new Error("Unable to read this image."));
+        };
+
+        reader.onload = () => {
+
+            const image = new Image();
+
+            image.onerror = () => {
+                reject(new Error("Unable to process this image."));
+            };
+
+            image.onload = () => {
+
+                const maxWidth = 1200;
+                const maxHeight = 1600;
+
+                const scale = Math.min(
+                    1,
+                    maxWidth / image.naturalWidth,
+                    maxHeight / image.naturalHeight
+                );
+
+                const width = Math.max(
+                    1,
+                    Math.round(image.naturalWidth * scale)
+                );
+
+                const height = Math.max(
+                    1,
+                    Math.round(image.naturalHeight * scale)
+                );
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = width;
+                canvas.height = height;
+
+                const context = canvas.getContext("2d");
+
+                context.fillStyle = "#ffffff";
+                context.fillRect(0, 0, width, height);
+
+                context.drawImage(
+                    image,
+                    0,
+                    0,
+                    width,
+                    height
+                );
+
+                resolve(
+                    canvas.toDataURL("image/jpeg", 0.75)
+                );
+
+            };
+
+            image.src = reader.result;
+        };
+
+        reader.readAsDataURL(file);
+
+    });
+}
+
+
+/* ADD PROMOTION MATERIALS */
+
+async function addPromotionMaterials() {
+
+    const picker =
+        document.getElementById("content-promo-images");
+
+    const files = Array.from(picker.files || []);
+
+    const message =
+        document.getElementById("promotion-upload-message");
+
+    if (!files.length) {
+
+        alert("Please choose at least one promotion image.");
+
+        return;
+    }
+
+    let added = 0;
+    const errors = [];
+
+    for (const file of files) {
+
+        try {
+
+            const compressedImage =
+                await compressPromotionImage(file);
+
+            const currentSize =
+                adminPromotionImages.reduce(
+                    (total, item) => total + (item.image || "").length,
+                    0
+                );
+
+            // Keep browser storage within a safer size limit.
+            if (currentSize + compressedImage.length > 1500000) {
+                throw new Error(
+                    "Storage limit reached. Remove an older poster or use fewer images."
+                );
+            }
+
+            adminPromotionImages.push({
+
+                id: "promo-" + Date.now() + "-" +
+                    adminPromotionImages.length,
+
+                name: file.name,
+
+                image: compressedImage
+
+            });
+
+            added++;
+
+        } catch (error) {
+
+            errors.push(file.name + ": " + error.message);
+
+        }
+
+    }
+
+    renderPromotionMaterials();
+
+    picker.value = "";
+
+    if (message) {
+
+        message.textContent =
+            added + " promotion material(s) added. Click Save Website Content to keep your changes.";
+
+    }
+
+    if (errors.length) {
+
+        alert(errors.join("\n"));
+
+    }
+
+}
+
+
+/* DISPLAY PROMOTION PREVIEWS */
+
+function renderPromotionMaterials() {
+
+    const container =
+        document.getElementById("promotion-material-list");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    if (!adminPromotionImages.length) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "promotion-empty";
+
+        empty.textContent =
+            "No additional promotion materials added yet.";
+
+        container.appendChild(empty);
+
+        return;
+    }
+
+    adminPromotionImages.forEach(material => {
+
+        const card = document.createElement("div");
+
+        card.className = "promotion-material-item";
+
+        const image = document.createElement("img");
+
+        image.src = material.image;
+
+        image.alt = material.name || "Promotion material";
+
+        const name = document.createElement("p");
+
+        name.className = "promotion-material-name";
+
+        name.textContent = material.name;
+
+        const removeButton =
+            document.createElement("button");
+
+        removeButton.type = "button";
+
+        removeButton.className = "remove-promotion-btn";
+
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+
+            removePromotionMaterial(material.id);
+
+        });
+
+        card.appendChild(image);
+
+        card.appendChild(name);
+
+        card.appendChild(removeButton);
+
+        container.appendChild(card);
+
+    });
+
+}
+
+
+/* REMOVE PROMOTION */
+
+function removePromotionMaterial(id) {
+
+    adminPromotionImages =
+        adminPromotionImages.filter(
+            material => material.id !== id
+        );
+
+    renderPromotionMaterials();
+
+    const message =
+        document.getElementById("promotion-upload-message");
+
+    if (message) {
+
+        message.textContent =
+            "Promotion removed. Click Save Website Content to save the changes.";
+
+    }
+
+}

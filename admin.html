@@ -809,6 +809,48 @@
     </div>
 
 
+<!-- PROMOTION MATERIALS MANAGER -->
+
+<div class="content-card promotion-manager-card">
+
+    <h3>🖼️ Promotion Materials</h3>
+
+    <p class="promotion-helper">
+        Upload new promotional posters to display on the BINIBINI website.
+        You can add multiple images whenever you have new offers.
+    </p>
+
+    <label for="content-promo-images">
+        Choose Promotion Images
+    </label>
+
+    <input
+        type="file"
+        id="content-promo-images"
+        accept="image/*"
+        multiple
+    >
+
+    <button
+        type="button"
+        class="add-promotion-btn"
+        onclick="addPromotionMaterials()">
+
+        + Add Selected Materials
+
+    </button>
+
+    <p id="promotion-upload-message"
+       class="promotion-upload-message">
+    </p>
+
+    <div
+        id="promotion-material-list"
+        class="promotion-material-list">
+    </div>
+
+</div>
+
     <!-- SAVE -->
 
     <div class="content-save-area">

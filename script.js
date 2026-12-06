@@ -584,3 +584,98 @@ function showPolicy() {
         "A 50% reservation fee is required. If a customer does not attend the appointment, the reservation fee is forfeited. If the customer attends, the fee is deducted from the final bill. If the customer wish to rebook the appointment,they may do so providing the choosen appointment date is available. This only applies 24hrs before the scheduled booking date.";
     openModal("info-modal");
 }
+
+/* ==========================================
+   LOAD ADMIN-ADDED PROMOTION MATERIALS
+========================================== */
+
+function loadSavedPromotionMaterials() {
+
+    let savedContent;
+
+    try {
+
+        savedContent = JSON.parse(
+            localStorage.getItem("binibiniWebsiteContent") || "null"
+        );
+
+    } catch (error) {
+
+        console.error("Unable to load promotion materials.", error);
+
+        return;
+    }
+
+    if (!savedContent) return;
+
+
+    // UPDATE PROMOTION HEADING
+
+    const promoTitle =
+        document.getElementById("promo-title");
+
+    if (promoTitle && savedContent.promoTitle) {
+
+        promoTitle.textContent = savedContent.promoTitle;
+
+    }
+
+
+    // UPDATE PROMOTION DESCRIPTION
+
+    const promoDescription =
+        document.getElementById("promo-description");
+
+    if (promoDescription && savedContent.promoDescription) {
+
+        promoDescription.textContent =
+            savedContent.promoDescription;
+
+    }
+
+
+    // DISPLAY UPLOADED PROMOTION IMAGES
+
+    const promoGrid =
+        document.querySelector("#promotions .promo-grid");
+
+    if (!promoGrid) return;
+
+    // Prevent duplicate images if this function runs again.
+    promoGrid
+        .querySelectorAll(".admin-added-promotion")
+        .forEach(image => image.remove());
+
+    const promotions =
+        Array.isArray(savedContent.promotionImages)
+            ? savedContent.promotionImages
+            : [];
+
+    promotions.forEach((promotion, index) => {
+
+        if (!promotion.image) return;
+
+        const image = document.createElement("img");
+
+        image.src = promotion.image;
+
+        image.alt =
+            promotion.name || "BINIBINI Promotion " + (index + 1);
+
+        image.loading = "lazy";
+
+        image.className = "admin-added-promotion";
+
+        promoGrid.appendChild(image);
+
+    });
+
+}
+
+
+// LOAD WHEN HOMEPAGE OPENS
+
+document.addEventListener(
+    "DOMContentLoaded",
+    loadSavedPromotionMaterials
+);

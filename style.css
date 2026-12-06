@@ -1151,3 +1151,263 @@ button {
     }
 
 }
+
+/* ==================================================
+   BINIBINI HOMEPAGE - ELEGANT BACKGROUND ENHANCEMENT
+   Theme: Blush Pink, Dusty Rose, Cream and Gold
+================================================== */
+
+/* MAIN WEBSITE BACKGROUND */
+
+body {
+    background-color: #fffaf7;
+    background-image:
+        radial-gradient(
+            circle at 5% 15%,
+            rgba(189, 129, 146, 0.09),
+            transparent 300px
+        ),
+        radial-gradient(
+            circle at 95% 45%,
+            rgba(197, 163, 108, 0.08),
+            transparent 350px
+        );
+}
+
+/* HEADER */
+
+.header {
+    background: rgba(255, 250, 247, 0.97);
+    border-bottom: 1px solid #f0dce2;
+}
+
+/* GENERAL SECTIONS - CREAM GRADIENT */
+
+.section:not(.soft-bg) {
+    background:
+        radial-gradient(
+            circle at 95% 10%,
+            rgba(189, 129, 146, 0.08),
+            transparent 280px
+        ),
+        linear-gradient(
+            135deg,
+            #fffaf7,
+            #fff6f5,
+            #fffaf7
+        );
+}
+
+/* SOFT PINK SECTIONS */
+
+.section.soft-bg {
+    background:
+        radial-gradient(
+            circle at 5% 20%,
+            rgba(255, 255, 255, 0.75),
+            transparent 260px
+        ),
+        radial-gradient(
+            circle at 95% 80%,
+            rgba(197, 163, 108, 0.10),
+            transparent 280px
+        ),
+        linear-gradient(
+            135deg,
+            #f8edef,
+            #f4e3e8,
+            #fff5f5
+        );
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    position: relative;
+}
+
+.section-heading .eyebrow {
+    display: inline-block;
+    padding: 7px 17px;
+    background: #f8edef;
+    color: #986273;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 600;
+}
+
+.section-heading h2,
+.about-text h2 {
+    color: #80515f;
+}
+
+/* SERVICE CARDS */
+
+.service-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff7f8
+    );
+    border: 1px solid #f0dfe4;
+    border-radius: 14px;
+    box-shadow: 0 7px 22px rgba(80, 45, 57, 0.07);
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(80, 45, 57, 0.12);
+}
+
+.service-card h3 {
+    color: #80515f;
+}
+
+/* PROMOTIONS */
+
+.promo-grid img {
+    border: 5px solid rgba(255, 255, 255, 0.85);
+    box-shadow: 0 8px 25px rgba(80, 45, 57, 0.10);
+    border-radius: 12px;
+}
+
+/* FEATURED PRODUCTS */
+
+.product-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff8f8
+    );
+    border: 1px solid #f0dfe4;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(80, 45, 57, 0.08);
+    transition: 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(80, 45, 57, 0.13);
+}
+
+/* GALLERY */
+
+.gallery-grid img {
+    border: 4px solid #ffffff;
+    box-shadow: 0 6px 20px rgba(80, 45, 57, 0.10);
+    border-radius: 10px;
+}
+
+/* CUSTOMER REVIEWS */
+
+.review-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff6f7
+    );
+    border: 1px solid #f0dfe4;
+    border-radius: 13px;
+    box-shadow: 0 7px 22px rgba(80, 45, 57, 0.07);
+    transition: 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-4px);
+}
+
+.stars {
+    color: #c5a36c;
+}
+
+/* ABOUT US */
+
+#about {
+    background-color: #f8edef;
+}
+
+.values-grid article {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff7f8
+    );
+    border: 1px solid #f0dfe4;
+    box-shadow: 0 6px 20px rgba(80, 45, 57, 0.06);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.values-grid article:hover {
+    transform: translateY(-4px);
+}
+
+/* CONTACT CARDS */
+
+.contact-card {
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff6f7
+    );
+    border: 1px solid #f0dfe4;
+    box-shadow: 0 7px 22px rgba(80, 45, 57, 0.06);
+    border-radius: 13px;
+    transition: 0.3s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(80, 45, 57, 0.10);
+}
+
+/* GENERAL BUTTONS */
+
+.btn-primary {
+    background: #bd8192;
+    border-color: #bd8192;
+    box-shadow: 0 4px 12px rgba(189, 129, 146, 0.16);
+}
+
+.btn-primary:hover {
+    background: #986273;
+    border-color: #986273;
+}
+
+/* FOOTER - KEEP THE DARK ELEGANT THEME */
+
+.footer {
+    background: linear-gradient(
+        135deg,
+        #30262a,
+        #45333a,
+        #30262a
+    );
+    border-top: 4px solid #bd8192;
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 768px) {
+
+    .section:not(.soft-bg) {
+        background:
+            linear-gradient(
+                145deg,
+                #fffaf7,
+                #fff5f6
+            );
+    }
+
+    .section.soft-bg {
+        background:
+            linear-gradient(
+                145deg,
+                #f8edef,
+                #f5e5e9
+            );
+    }
+
+}
